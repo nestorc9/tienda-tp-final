@@ -1,0 +1,207 @@
+/* =========================================================
+   ESTILOS BASE
+   Variables CSS para tematización y Dark Mode (Módulo 1 - Clase 18)
+   ========================================================= */
+
+:root {
+  /* Paleta modo claro */
+  --color-bg: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef0f7;
+  --color-text: #1e2235;
+  --color-muted: #646b85;
+  --color-border: #dfe2ee;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: #e8e7fd;
+  --color-on-primary: #ffffff;
+  --color-accent: #f59e0b;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-danger: #c62828;
+  --color-danger-soft: #fdecec;
+  --color-warning: #b45309;
+
+  /* Tipografía, espacios y bordes */
+  --font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgb(30 34 53 / 6%), 0 6px 20px rgb(30 34 53 / 7%);
+  --shadow-hover: 0 4px 10px rgb(30 34 53 / 8%), 0 16px 36px rgb(30 34 53 / 12%);
+  --header-height: 68px;
+  --container: 1180px;
+  --transition: 200ms ease;
+
+  color-scheme: light;
+}
+
+/* Modo oscuro: solo cambian los valores de las variables */
+[data-theme='dark'] {
+  --color-bg: #0f172a;
+  --color-surface: #18223a;
+  --color-surface-2: #1f2b47;
+  --color-text: #e8ebf5;
+  --color-muted: #9aa3bd;
+  --color-border: #2c3a5c;
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-primary-soft: #262f5a;
+  --color-on-primary: #0f172a;
+  --color-success: #4ade80;
+  --color-success-soft: #173a2a;
+  --color-danger: #f87171;
+  --color-danger-soft: #3d1d24;
+  --color-warning: #fbbf24;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 6px 20px rgb(0 0 0 / 25%);
+  --shadow-hover: 0 4px 10px rgb(0 0 0 / 35%), 0 16px 36px rgb(0 0 0 / 40%);
+
+  color-scheme: dark;
+}
+
+/* Transición suave de colores al cambiar de tema */
+.theme-ready body,
+.theme-ready .header,
+.theme-ready .card,
+.theme-ready .summary {
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+/* ---------- Reset y Box Model (Módulo 1 - Clase 11) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.6rem);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 1.5vw + 0.9rem, 1.7rem);
+}
+
+/* Pseudoselector :focus-visible: anillo de foco solo con teclado (accesibilidad) */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+/* ---------- Utilidades ---------- */
+.container {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
